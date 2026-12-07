@@ -8,26 +8,26 @@ import re
 
 DARK_COLORS = {
     # Backgrounds - Executive Slate/Zinc Dark Palette
-    "bg_root": "#0A0B10",
-    "bg_sidebar": "#0E1017",
-    "bg_card": "#131622",
-    "bg_card_hover": "#1A1E2E",
-    "bg_card_selected": "#23293D",
-    "bg_input": "#0E111A",
-    "bg_popup": "#151825",
+    "bg_root": "#101216",
+    "bg_sidebar": "#191C22",
+    "bg_card": "#20242C",
+    "bg_card_hover": "#292E38",
+    "bg_card_selected": "#343B47",
+    "bg_input": "#171B22",
+    "bg_popup": "#262B34",
     
     # Borders - Hairline Precision
-    "border_subtle": "#1E2335",
-    "border_light": "#2B324B",
-    "border_focus": "#6366F1",
-    "border_glow": "rgba(99, 102, 241, 0.25)",
+    "border_subtle": "#30353F",
+    "border_light": "#424A57",
+    "border_focus": "#4388EE",
+    "border_glow": "rgba(67, 136, 238, 0.25)",
     
     # Primary & Accents
-    "primary": "#6366F1",
-    "primary_hover": "#4F46E5",
-    "primary_light": "#818CF8",
-    "primary_subtle": "rgba(99, 102, 241, 0.12)",
-    "primary_border": "rgba(99, 102, 241, 0.30)",
+    "primary": "#4388EE",
+    "primary_hover": "#2869C9",
+    "primary_light": "#8CB9FF",
+    "primary_subtle": "rgba(67, 136, 238, 0.12)",
+    "primary_border": "rgba(67, 136, 238, 0.30)",
     
     "sky": "#38BDF8",
     "sky_subtle": "rgba(56, 189, 248, 0.12)",
@@ -42,33 +42,33 @@ DARK_COLORS = {
     
     # Typography - HIGH CONTRAST DARK MODE
     "text_primary": "#FFFFFF",
-    "text_secondary": "#CBD5E1",
+    "text_secondary": "#C9D0D9",
     "text_muted": "#8A94A6",
     "text_dim": "#9AA6BA",
 }
 
 LIGHT_COLORS = {
     # Backgrounds - Soft, modern, comfortable off-white (Slate 50 / 100)
-    "bg_root": "#F8FAFC",
-    "bg_sidebar": "#F1F5F9",
+    "bg_root": "#F4F5F7",
+    "bg_sidebar": "#E8EBF0",
     "bg_card": "#FFFFFF",
-    "bg_card_hover": "#F8FAFC",
-    "bg_card_selected": "#E2E8F0",
+    "bg_card_hover": "#F4F5F7",
+    "bg_card_selected": "#DDE2E9",
     "bg_input": "#FFFFFF",
     "bg_popup": "#FFFFFF",
     
     # Borders - Crisp Slate 200 / 300
-    "border_subtle": "#E2E8F0",
-    "border_light": "#CBD5E1",
-    "border_focus": "#4F46E5",
-    "border_glow": "rgba(79, 70, 229, 0.25)",
+    "border_subtle": "#DDE2E9",
+    "border_light": "#C9D0D9",
+    "border_focus": "#2869C9",
+    "border_glow": "rgba(40, 105, 201, 0.25)",
     
     # Primary & Accents - Deep vibrant indigo with high contrast
-    "primary": "#4F46E5",
-    "primary_hover": "#4338CA",
-    "primary_light": "#4F46E5",
-    "primary_subtle": "rgba(79, 70, 229, 0.10)",
-    "primary_border": "rgba(79, 70, 229, 0.30)",
+    "primary": "#2869C9",
+    "primary_hover": "#205BB4",
+    "primary_light": "#2869C9",
+    "primary_subtle": "rgba(40, 105, 201, 0.10)",
+    "primary_border": "rgba(40, 105, 201, 0.30)",
     
     "sky": "#0284C7",
     "sky_subtle": "rgba(2, 132, 199, 0.12)",
@@ -143,12 +143,12 @@ def get_theme_stylesheet(theme_name: str = "dark") -> str:
         tooltip_bg = "#FFFFFF"
         tooltip_fg = "#0F172A"
         tooltip_bd = c['border_light']
-        primary_btn_bg = "#4F46E5"
+        primary_btn_bg = "#2869C9"
         primary_btn_fg = "#FFFFFF"
-        primary_btn_hover = "#6366F1"
-        primary_btn_pressed = "#4338CA"
+        primary_btn_hover = "#4388EE"
+        primary_btn_pressed = "#205BB4"
         primary_btn_border = "rgba(255, 255, 255, 0.15)"
-        selection_bg = "#4F46E5"
+        selection_bg = "#2869C9"
         selection_fg = "#FFFFFF"
         danger_fg = "#DC2626"
     elif is_cyber:
@@ -169,12 +169,12 @@ def get_theme_stylesheet(theme_name: str = "dark") -> str:
         tooltip_bg = "#1A2030"
         tooltip_fg = "#FFFFFF"
         tooltip_bd = c['border_light']
-        primary_btn_bg = "#4F46E5"
+        primary_btn_bg = "#2869C9"
         primary_btn_fg = "#FFFFFF"
-        primary_btn_hover = "#6366F1"
-        primary_btn_pressed = "#4338CA"
+        primary_btn_hover = "#4388EE"
+        primary_btn_pressed = "#205BB4"
         primary_btn_border = "rgba(255, 255, 255, 0.15)"
-        selection_bg = "#6366F1"
+        selection_bg = "#4388EE"
         selection_fg = "#FFFFFF"
         danger_fg = "#EF4444"
 
@@ -246,7 +246,7 @@ QPushButton {{
     background-color: {c['bg_card']};
     color: {c['text_secondary']};
     border: 1px solid {c['border_subtle']};
-    border-radius: 8px;
+    border-radius: 11px;
     padding: 7px 14px;
     font-weight: 500;
     font-size: 13px;
@@ -274,7 +274,7 @@ QPushButton#primary-btn {{
     color: {primary_btn_fg};
     border: 1px solid {primary_btn_border};
     font-weight: 700;
-    border-radius: 8px;
+    border-radius: 11px;
 }}
 QPushButton#primary-btn:hover {{
     background-color: {primary_btn_hover};
@@ -288,7 +288,7 @@ QPushButton#danger-btn {{
     background-color: {c['rose_subtle']};
     color: {danger_fg};
     border: 1px solid {c['rose']};
-    border-radius: 8px;
+    border-radius: 11px;
 }}
 QPushButton#danger-btn:hover {{
     background-color: {c['rose']};
@@ -314,7 +314,7 @@ QLineEdit, QTextEdit, QPlainTextEdit {{
     background-color: {c['bg_input']};
     color: {c['text_primary']};
     border: 1px solid {c['border_subtle']};
-    border-radius: 8px;
+    border-radius: 11px;
     padding: 8px 12px;
     font-size: 13px;
 }}
@@ -334,7 +334,7 @@ QComboBox {{
     background-color: {c['bg_input']};
     color: {c['text_primary']};
     border: 1px solid {c['border_subtle']};
-    border-radius: 8px;
+    border-radius: 11px;
     padding: 6px 12px;
     font-size: 13px;
     min-height: 24px;
@@ -355,7 +355,7 @@ QComboBox QAbstractItemView {{
     background-color: {c['bg_popup']};
     color: {c['text_primary']};
     border: 1px solid {c['border_light']};
-    border-radius: 8px;
+    border-radius: 11px;
     selection-background-color: {c['primary_subtle']};
     selection-color: {c['primary']};
     padding: 6px;
@@ -367,7 +367,7 @@ QTimeEdit, QDateEdit, QDateTimeEdit, QSpinBox, QDoubleSpinBox {{
     background-color: {c['bg_input']};
     color: {c['text_primary']};
     border: 1px solid {c['border_subtle']};
-    border-radius: 8px;
+    border-radius: 11px;
     padding: 6px 10px;
     font-size: 13px;
     min-height: 28px;
@@ -424,7 +424,7 @@ QListWidget, QTreeWidget {{
 }}
 QListWidget::item, QTreeWidget::item {{
     padding: 6px 8px;
-    border-radius: 8px;
+    border-radius: 11px;
     margin-bottom: 3px;
     color: {c['text_primary']};
 }}
@@ -477,7 +477,7 @@ QCalendarWidget QMenu {{
     background-color: {c['bg_popup']};
     color: {c['text_primary']};
     border: 1px solid {c['border_light']};
-    border-radius: 8px;
+    border-radius: 11px;
     padding: 4px;
 }}
 QCalendarWidget QSpinBox {{

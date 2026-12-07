@@ -65,8 +65,8 @@ class MainWindow(QMainWindow):
         central_widget = QWidget(self)
         self.setCentralWidget(central_widget)
         main_layout = QHBoxLayout(central_widget)
-        main_layout.setContentsMargins(0, 0, 0, 0)
-        main_layout.setSpacing(0)
+        main_layout.setContentsMargins(10, 10, 10, 10)
+        main_layout.setSpacing(10)
 
         # 1. Sidebar Navigation
         self.sidebar = Sidebar(self)
@@ -83,11 +83,12 @@ class MainWindow(QMainWindow):
         # 2. Modern Top Navigation Bar
         self.top_bar = QFrame()
         self.top_bar.setObjectName("top_bar")
-        self.top_bar.setFixedHeight(56)
+        self.top_bar.setFixedHeight(60)
         self.top_bar.setStyleSheet(f"""
             QFrame#top_bar {{
-                background-color: {COLORS['bg_root']};
-                border-bottom: 1px solid {COLORS['border_subtle']};
+                background-color: {COLORS['bg_card']};
+                border-radius: 15px;
+                border: 1px solid {COLORS['border_subtle']};
             }}
         """)
         tb_layout = QHBoxLayout(self.top_bar)
@@ -113,7 +114,7 @@ class MainWindow(QMainWindow):
                 border-color: {COLORS['border_subtle']};
             }}
         """)
-        self.sidebar_toggle_btn.clicked.connect(self.sidebar.toggle_collapse)
+        self.sidebar_toggle_btn.clicked.connect(lambda: self.sidebar.toggle_collapse())
         tb_layout.addWidget(self.sidebar_toggle_btn)
 
         # Current page breadcrumb
@@ -134,7 +135,7 @@ class MainWindow(QMainWindow):
         self.search_btn = QPushButton(t("search_placeholder"))
         self.search_btn.setIcon(get_icon("search", COLORS['text_muted'], 14))
         self.search_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
-        self.search_btn.setFixedHeight(30)
+        self.search_btn.setFixedHeight(34)
         self.search_btn.setStyleSheet(f"""
             QPushButton {{
                 background-color: {COLORS['bg_input']};
@@ -165,7 +166,7 @@ class MainWindow(QMainWindow):
         self.quick_add_btn = QPushButton(t("quick_add_btn"))
         self.quick_add_btn.setIcon(get_icon("plus", "#FFFFFF", 12))
         self.quick_add_btn.setObjectName("primary-btn")
-        self.quick_add_btn.setFixedHeight(32)
+        self.quick_add_btn.setFixedHeight(34)
         quick_menu = QMenu(self)
         quick_menu.setStyleSheet(f"""
             QMenu {{
@@ -558,9 +559,10 @@ class MainWindow(QMainWindow):
                 app.removeEventFilter(self.cyber_filter)
         
         self.top_bar.setStyleSheet(f"""
-            QFrame {{
-                background-color: {COLORS['bg_root']};
-                border-bottom: 1px solid {COLORS['border_subtle']};
+            QFrame#top_bar {{
+                background-color: {COLORS['bg_card']};
+                border-radius: 15px;
+                border: 1px solid {COLORS['border_subtle']};
             }}
         """)
         self.search_btn.setStyleSheet(f"""

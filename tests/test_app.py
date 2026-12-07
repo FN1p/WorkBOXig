@@ -719,7 +719,7 @@ class TestUIWidgets(unittest.TestCase):
         self.window._apply_theme("light")
         from src.styles import COLORS
         self.assertEqual(COLORS["text_primary"], "#0F172A")
-        self.assertEqual(COLORS["bg_root"], "#F8FAFC")
+        self.assertEqual(COLORS["bg_root"], "#F4F5F7")
 
         self.window._apply_theme("cyberpunk")
         self.assertEqual(COLORS["primary"], "#FCEE0A")
@@ -728,7 +728,7 @@ class TestUIWidgets(unittest.TestCase):
 
         self.window._apply_theme("dark")
         self.assertEqual(COLORS["text_primary"], "#FFFFFF")
-        self.assertEqual(COLORS["bg_root"], "#0A0B10")
+        self.assertEqual(COLORS["bg_root"], "#101216")
 
     def test_storage_settings_and_backup(self):
         storage = self.window.storage

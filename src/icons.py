@@ -100,8 +100,8 @@ def get_svg_string(name: str, color: str = None, stroke_width: float = 2.0) -> s
     )
 
 
-def get_pixmap(name: str, color: str = None, size: int = 20, stroke_width: float = 2.0, scale_factor: float = 4.0) -> QPixmap:
-    """Return a razor-sharp vector-rendered QPixmap with 4x supersampling and setDevicePixelRatio."""
+def get_pixmap(name: str, color: str = None, size: int = 20, stroke_width: float = 2.0, scale_factor: float = 2.0) -> QPixmap:
+    """Return a razor-sharp vector-rendered QPixmap with 2x supersampling and setDevicePixelRatio."""
     if color is None:
         color = COLORS.get("text_primary", "#FFFFFF")
     cache_key = (name, color, size, stroke_width, scale_factor)
@@ -123,6 +123,8 @@ def get_pixmap(name: str, color: str = None, size: int = 20, stroke_width: float
     painter.end()
 
     pixmap.setDevicePixelRatio(scale_factor)
+    if len(_PIXMAP_CACHE) >= 256:
+        _PIXMAP_CACHE.pop(next(iter(_PIXMAP_CACHE)))
     _PIXMAP_CACHE[cache_key] = pixmap
     return pixmap
 
@@ -131,7 +133,7 @@ def get_icon(name: str, color: str = None, size: int = 20, stroke_width: float =
     """Return a multi-resolution, high-DPI QIcon generated from SVG vector paths."""
     if color is None:
         color = COLORS.get("text_primary", "#FFFFFF")
-    cache_key = (name, color, stroke_width)
+    cache_key = (name, color, size, stroke_width)
     if cache_key in _ICON_CACHE:
         return _ICON_CACHE[cache_key]
 
@@ -141,7 +143,7 @@ def get_icon(name: str, color: str = None, size: int = 20, stroke_width: float =
 
     icon = QIcon()
     # Multi-resolution support: gives Qt the exact crisp resolution for 100%, 125%, 150%, 200%, 300% DPI
-    for s in (16, 20, 24, 32, 40, 48, 64, 96, 128, 256):
+    for s in sorted({16, 24, 32, 48, 64, size, size * 2, size * 3}):
         pm = QPixmap(s, s)
         pm.fill(QColor(0, 0, 0, 0))
         painter = QPainter(pm)
@@ -151,6 +153,8 @@ def get_icon(name: str, color: str = None, size: int = 20, stroke_width: float =
         painter.end()
         icon.addPixmap(pm)
 
+    if len(_ICON_CACHE) >= 128:
+        _ICON_CACHE.pop(next(iter(_ICON_CACHE)))
     _ICON_CACHE[cache_key] = icon
     return icon
 

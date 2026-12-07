@@ -30,7 +30,7 @@ class NavItem(QPushButton):
         self.is_active = False
 
         self.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
-        self.setFixedHeight(44)
+        self.setFixedHeight(40)
         self.setCheckable(True)
         self.setAutoExclusive(True)
 
@@ -81,13 +81,13 @@ class NavItem(QPushButton):
             self.btn_layout.itemAt(2).spacerItem().changeSize(0, 0, QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
             self.btn_layout.setStretch(2, 0)
             self.btn_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            self.setFixedSize(48, 44)
+            self.setFixedSize(48, 40)
             self.setToolTip(f"{self.item_text} ({self.shortcut_str})")
         else:
             self.text_lbl.show()
             self.setMinimumWidth(0)
             self.setMaximumWidth(16777215)
-            self.setFixedHeight(44)
+            self.setFixedHeight(40)
             self.btn_layout.setContentsMargins(12, 0, 10, 0)
             self.btn_layout.itemAt(2).spacerItem().changeSize(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
             self.btn_layout.setStretch(2, 1)
@@ -128,79 +128,19 @@ class NavItem(QPushButton):
 
     def update_style(self, active: bool):
         self.is_active = active
-        is_dark = (COLORS.get("text_primary", "#FFFFFF") == "#FFFFFF")
-
-        # Badge styling (sleek glowing circular pill)
-        badge_bg = "qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #6366F1, stop:1 #4F46E5)" if is_dark else "#4F46E5"
-        self.badge_lbl.setStyleSheet(f"""
-            background: {badge_bg};
-            color: #FFFFFF;
-            border-radius: 9px;
-            padding: 0px 6px;
-            font-size: 10px;
-            font-weight: 700;
+        accent = COLORS["primary_light"]
+        foreground = accent if active else COLORS["text_secondary"]
+        self.icon_lbl.setPixmap(get_pixmap(self.icon_name, foreground, 20))
+        self.text_lbl.setStyleSheet(f"color: {foreground}; background: transparent; font-weight: {'600' if active else '500'};")
+        self.shortcut_lbl.setStyleSheet(f"color: {COLORS['text_muted']}; background: transparent; font-size: 9px;")
+        self.badge_lbl.setStyleSheet(f"background: {COLORS['primary_subtle']}; color: {accent}; border-radius: 9px; padding: 0 5px;")
+        background = COLORS["bg_card_selected"] if active else "transparent"
+        border = COLORS["border_subtle"] if active else "transparent"
+        self.setStyleSheet(f"""
+            QPushButton {{ background: {background}; border: 1px solid {border}; border-radius: 11px; padding: 0; }}
+            QPushButton:hover {{ background: {COLORS['bg_card_hover']}; }}
+            QPushButton:focus {{ border: 1px solid {accent}; }}
         """)
-
-        if active:
-            act_color = "#FFFFFF" if is_dark else COLORS['primary']
-            self.icon_lbl.setPixmap(get_pixmap(self.icon_name, act_color, 22))
-            self.text_lbl.setStyleSheet(f"color: {act_color}; font-weight: 600; background: transparent;")
-            self.shortcut_lbl.setStyleSheet(f"""
-                color: {act_color};
-                background-color: rgba(99, 102, 241, 0.25);
-                border: 1px solid rgba(129, 140, 248, 0.35);
-                border-radius: 4px;
-                padding: 0px 5px;
-                font-size: 9px;
-            """)
-            if self.is_collapsed:
-                self.setStyleSheet(f"""
-                    QPushButton {{
-                        background-color: rgba(99, 102, 241, 0.14);
-                        border: 1px solid rgba(99, 102, 241, 0.35);
-                        border-radius: 10px;
-                    }}
-                """)
-            else:
-                self.setStyleSheet(f"""
-                    QPushButton {{
-                        background-color: rgba(99, 102, 241, 0.12);
-                        border: 1px solid rgba(99, 102, 241, 0.22);
-                        border-left: 3px solid #6366F1;
-                        border-radius: 8px;
-                        text-align: left;
-                    }}
-                    QPushButton:hover {{
-                        background-color: rgba(99, 102, 241, 0.18);
-                        border-color: rgba(99, 102, 241, 0.35);
-                    }}
-                """)
-        else:
-            inact_icon = "#94A3B8" if is_dark else COLORS['text_muted']
-            sc_bg = "rgba(255, 255, 255, 0.04)" if is_dark else "rgba(0, 0, 0, 0.04)"
-            sc_bd = "rgba(255, 255, 255, 0.08)" if is_dark else "rgba(0, 0, 0, 0.08)"
-            self.icon_lbl.setPixmap(get_pixmap(self.icon_name, inact_icon, 22))
-            self.text_lbl.setStyleSheet(f"color: {COLORS['text_secondary']}; font-weight: 500; background: transparent;")
-            self.shortcut_lbl.setStyleSheet(f"""
-                color: {COLORS['text_muted']};
-                background-color: {sc_bg};
-                border: 1px solid {sc_bd};
-                border-radius: 4px;
-                padding: 0px 5px;
-                font-size: 9px;
-            """)
-            self.setStyleSheet(f"""
-                QPushButton {{
-                    background-color: transparent;
-                    border: 1px solid transparent;
-                    border-radius: 8px;
-                    text-align: left;
-                }}
-                QPushButton:hover {{
-                    background-color: {COLORS['bg_card_hover']};
-                    border-color: {COLORS['border_subtle']};
-                }}
-            """)
 
 
 class Sidebar(QWidget):
@@ -210,7 +150,7 @@ class Sidebar(QWidget):
     page_changed = pyqtSignal(str) # emits tab_id
     collapse_toggled = pyqtSignal(bool) # emits is_collapsed
 
-    EXPANDED_WIDTH = 240
+    EXPANDED_WIDTH = 228
     COLLAPSED_WIDTH = 68
 
     def __init__(self, parent=None):
@@ -221,7 +161,7 @@ class Sidebar(QWidget):
         self.setStyleSheet(f"""
             QWidget#sidebar_container {{
                 background-color: {COLORS['bg_sidebar']};
-                border-right: 1px solid {COLORS['border_subtle']};
+                border-radius: 16px; border: 1px solid {COLORS['border_subtle']};
             }}
         """)
 
@@ -242,12 +182,6 @@ class Sidebar(QWidget):
             border-radius: 10px;
             padding: 6px;
         """)
-        self.logo_box.setStyleSheet(f"""
-            background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 {COLORS['primary_subtle']}, stop:1 rgba(0, 0, 0, 0.05));
-            border: 1px solid {COLORS['primary_border']};
-            border-radius: 10px;
-            padding: 6px;
-        """)
         self.logo_box.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.logo_box.setToolTip(t("sidebar_logo_tt"))
         self.logo_box.mousePressEvent = lambda e: self.toggle_collapse()
@@ -261,9 +195,9 @@ class Sidebar(QWidget):
         
         self.title_lbl = QLabel("WorkBOXig")
         self.title_lbl.setFont(QFont("Segoe UI", 13, QFont.Weight.Bold))
-        self.title_lbl.setStyleSheet("color: #FFFFFF; letter-spacing: 0.5px;")
+        self.title_lbl.setStyleSheet(f"color: {COLORS['text_primary']}; letter-spacing: 0.5px;")
         
-        self.sub_lbl = QLabel("Work & Study OS")
+        self.sub_lbl = QLabel("PFT Studio")
         self.sub_lbl.setFont(QFont("Segoe UI", 8))
         self.sub_lbl.setStyleSheet(f"color: {COLORS['primary_light']};")
         
@@ -290,7 +224,7 @@ class Sidebar(QWidget):
                 border-color: rgba(255, 255, 255, 0.12);
             }}
         """)
-        self.toggle_btn.clicked.connect(self.toggle_collapse)
+        self.toggle_btn.clicked.connect(lambda: self.toggle_collapse())
         self.brand_layout.addWidget(self.toggle_btn)
 
         self.main_layout.addLayout(self.brand_layout)
@@ -377,10 +311,14 @@ class Sidebar(QWidget):
         self.is_collapsed = not self.is_collapsed
         target_w = self.COLLAPSED_WIDTH if self.is_collapsed else self.EXPANDED_WIDTH
 
+        if hasattr(self, "anim"):
+            self.anim.stop()
+            self.anim.deleteLater()
+            del self.anim
         if animated:
-            self.anim = QPropertyAnimation(self, b"maximumWidth")
-            self.anim.setDuration(160)
-            self.anim.setEasingCurve(QEasingCurve.Type.InOutQuad)
+            self.anim = QPropertyAnimation(self, b"maximumWidth", self)
+            self.anim.setDuration(180)
+            self.anim.setEasingCurve(QEasingCurve.Type.OutCubic)
             self.anim.setStartValue(self.width())
             self.anim.setEndValue(target_w)
             
@@ -391,7 +329,8 @@ class Sidebar(QWidget):
                 self._apply_collapse_state()
             self.anim.finished.connect(on_finish)
             
-            self._apply_collapse_state()
+            if self.is_collapsed:
+                self._apply_collapse_state()
             self.anim.start()
         else:
             self.setFixedWidth(target_w)
@@ -444,7 +383,7 @@ class Sidebar(QWidget):
         self.setStyleSheet(f"""
             QWidget#sidebar_container {{
                 background-color: {COLORS['bg_sidebar']};
-                border-right: 1px solid {COLORS['border_subtle']};
+                border-radius: 16px; border: 1px solid {COLORS['border_subtle']};
             }}
         """)
         self.logo_box.setPixmap(get_pixmap("logo", COLORS['primary_light'], 22))
@@ -483,8 +422,11 @@ class Sidebar(QWidget):
         self.page_changed.emit(tab_id)
 
     def select_tab(self, tab_id: str):
+        self.current_tab = tab_id
         for tid, btn in self.nav_items.items():
-            btn.setChecked(tid == tab_id)
+            active = tid == tab_id
+            if btn.is_active != active or btn.isChecked() != active:
+                btn.setChecked(active)
 
     def update_task_count(self, pending_count: int):
         if "tasks" in self.nav_items:

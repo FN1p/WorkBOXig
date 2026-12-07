@@ -46,7 +46,7 @@ class MetricCard(QFrame):
             QFrame#metric_card {{
                 background-color: {COLORS['bg_card']};
                 border: 1px solid {COLORS['border_subtle']};
-                border-radius: 12px;
+                border-radius: 16px;
             }}
             QFrame#metric_card:hover {{
                 background-color: {COLORS['bg_card_hover']};
@@ -64,7 +64,7 @@ class MetricCard(QFrame):
         self.icon_box.setPixmap(get_pixmap(icon_name, accent_hex, 18))
         self.icon_box.setStyleSheet(f"""
             background-color: {glow_rgba};
-            border: 1px solid {accent_hex};
+            border: none;
             border-radius: 8px;
             padding: 5px;
         """)
@@ -107,7 +107,7 @@ class MetricCard(QFrame):
             QFrame#metric_card {{
                 background-color: {COLORS['bg_card']};
                 border: 1px solid {COLORS['border_subtle']};
-                border-radius: 12px;
+                border-radius: 16px;
             }}
             QFrame#metric_card:hover {{
                 background-color: {COLORS['bg_card_hover']};
@@ -120,7 +120,7 @@ class MetricCard(QFrame):
         self.arrow_lbl.setStyleSheet(f"color: {COLORS['text_dim']}; background: transparent;")
         self.icon_box.setStyleSheet(f"""
             background-color: {self.glow_rgba};
-            border: 1px solid {self.accent_hex};
+            border: none;
             border-radius: 8px;
             padding: 5px;
         """)
@@ -159,7 +159,7 @@ class DashboardView(QWidget):
         self.scroll_content.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.scroll_content.setStyleSheet("background: transparent;")
         self.main_layout = QVBoxLayout(self.scroll_content)
-        self.main_layout.setContentsMargins(28, 22, 28, 24)
+        self.main_layout.setContentsMargins(12, 18, 12, 20)
         self.main_layout.setSpacing(16)
 
         self.scroll_area.setWidget(self.scroll_content)
@@ -176,14 +176,14 @@ class DashboardView(QWidget):
 
     def _update_banner_style(self):
         is_dark = (COLORS.get("text_primary", "#FFFFFF") == "#FFFFFF")
-        welcome_bg = "#111420" if is_dark else "#FFFFFF"
+        welcome_bg = COLORS["bg_card"]
         welcome_bd = COLORS['border_subtle']
         if hasattr(self, "welcome_frame"):
             self.welcome_frame.setStyleSheet(f"""
                 QFrame#welcome_frame {{
                     background-color: {welcome_bg};
                     border: 1px solid {welcome_bd};
-                    border-radius: 12px;
+                    border-radius: 16px;
                 }}
             """)
 
@@ -213,7 +213,7 @@ class DashboardView(QWidget):
             greeting_text = t("good_night")
 
         self.greeting_lbl = QLabel(greeting_text)
-        self.greeting_lbl.setFont(QFont("Segoe UI", 18, QFont.Weight.Bold))
+        self.greeting_lbl.setFont(QFont("Segoe UI", 22, QFont.Weight.Bold))
         self.greeting_lbl.setStyleSheet(f"color: {COLORS['text_primary']}; background: transparent;")
         g_layout.addWidget(self.greeting_lbl)
 
@@ -311,12 +311,12 @@ class DashboardView(QWidget):
         # Right Date & Streak Card
         self.date_card = QFrame()
         self.date_card.setObjectName("date_card")
-        self.date_card.setFixedWidth(200)
+        self.date_card.setFixedWidth(156)
         self.date_card.setStyleSheet(f"""
             QFrame#date_card {{
                 background-color: {COLORS['bg_card']};
                 border: 1px solid {COLORS['border_subtle']};
-                border-radius: 12px;
+                border-radius: 16px;
                 padding: 12px;
             }}
         """)
@@ -357,7 +357,8 @@ class DashboardView(QWidget):
         # 2. Metrics 4-Card Grid with Glowing Borders
         self.metrics_container = QWidget(self)
         metrics_grid = QGridLayout(self.metrics_container)
-        metrics_grid.setSpacing(14)
+        metrics_grid.setSpacing(10)
+        metrics_grid.setContentsMargins(0, 0, 0, 0)
 
         self.card_today_tasks = MetricCard(
             "zap", t("metric_today_title"), t("metric_today_sub"), "0",
@@ -387,11 +388,12 @@ class DashboardView(QWidget):
         self.card_notes.clicked.connect(self.navigate_requested)
         metrics_grid.addWidget(self.card_notes, 0, 3)
 
+        self.main_layout.addWidget(self.metrics_container)
         self.metrics_container.hide()
 
         # 3. Three-Column Main Working Area
         work_layout = QHBoxLayout()
-        work_layout.setSpacing(16)
+        work_layout.setSpacing(12)
 
         # Col 1: Today's Schedule & Lessons
         self.sched_box = QFrame()
@@ -401,7 +403,7 @@ class DashboardView(QWidget):
             QFrame#sched_box {{
                 background-color: {COLORS['bg_card']};
                 border: 1px solid {COLORS['border_subtle']};
-                border-radius: 12px;
+                border-radius: 16px;
             }}
         """)
         sb_layout = QVBoxLayout(self.sched_box)
@@ -462,7 +464,7 @@ class DashboardView(QWidget):
             QFrame#left_box {{
                 background-color: {COLORS['bg_card']};
                 border: 1px solid {COLORS['border_subtle']};
-                border-radius: 12px;
+                border-radius: 16px;
             }}
         """)
         lb_layout = QVBoxLayout(self.left_box)
@@ -522,7 +524,7 @@ class DashboardView(QWidget):
             QFrame#right_box {{
                 background-color: {COLORS['bg_card']};
                 border: 1px solid {COLORS['border_subtle']};
-                border-radius: 12px;
+                border-radius: 16px;
             }}
         """)
         rb_layout = QVBoxLayout(self.right_box)
@@ -604,12 +606,12 @@ class DashboardView(QWidget):
         self.quick_save_btn.clicked.connect(self._save_quick_note)
         rb_layout.addWidget(self.quick_save_btn)
 
-        self.right_box.hide()
-        self.right_box.setMinimumHeight(260)
+        self.right_box.show()
+        self.right_box.setMinimumHeight(200)
         self.sched_box.setMinimumHeight(240)
         self.left_box.setMinimumHeight(240)
-        self.sched_box.setMaximumHeight(380)
-        self.left_box.setMaximumHeight(380)
+        self.sched_box.setMaximumHeight(420)
+        self.left_box.setMaximumHeight(420)
         self.main_layout.addLayout(work_layout)
 
         self.upcoming_box = QFrame()
@@ -627,14 +629,14 @@ class DashboardView(QWidget):
         self.upcoming_layout.setSpacing(2)
         upcoming_outer.addLayout(self.upcoming_layout)
         self.main_layout.addWidget(self.upcoming_box)
-        self.upcoming_box.setStyleSheet(f"QFrame#upcoming_box {{ background-color: {COLORS['bg_card']}; border: 1px solid {COLORS['border_subtle']}; border-radius: 12px; }}")
+        self.upcoming_box.setStyleSheet(f"QFrame#upcoming_box {{ background-color: {COLORS['bg_card']}; border: 1px solid {COLORS['border_subtle']}; border-radius: 16px; }}")
         self.upcoming_title.setStyleSheet(f"color: {COLORS['text_primary']}; background: transparent;")
 
         self.more_btn = QPushButton(t("today_more"))
         self.more_btn.setCheckable(True)
         self.more_btn.toggled.connect(self._toggle_extras)
         self.main_layout.addWidget(self.more_btn, alignment=Qt.AlignmentFlag.AlignLeft)
-        self.main_layout.addWidget(self.right_box)
+        self.main_layout.insertWidget(3, self.right_box)
 
         # 4. Sprint 2: Analytics Row (Activity Heatmap + Subject Focus & Grades / GPA Tracker)
         self.analytics_container = QWidget()
@@ -654,7 +656,7 @@ class DashboardView(QWidget):
         self.main_layout.addStretch(1)
 
     def _toggle_extras(self, visible):
-        self.right_box.setVisible(visible)
+        self.metrics_container.setVisible(visible)
         self.analytics_container.setVisible(visible)
         self.more_btn.setText(t("today_less" if visible else "today_more"))
 
@@ -688,7 +690,7 @@ class DashboardView(QWidget):
         if hasattr(self, "next_up_lbl"):
             self.next_up_lbl.setStyleSheet(f"color: {COLORS['primary_light']}; background: {COLORS['primary_subtle']}; border: 1px solid {COLORS['primary_border']}; border-radius: 7px; padding: 5px 10px;")
         if hasattr(self, "upcoming_box"):
-            self.upcoming_box.setStyleSheet(f"QFrame#upcoming_box {{ background-color: {COLORS['bg_card']}; border: 1px solid {COLORS['border_subtle']}; border-radius: 12px; }}")
+            self.upcoming_box.setStyleSheet(f"QFrame#upcoming_box {{ background-color: {COLORS['bg_card']}; border: 1px solid {COLORS['border_subtle']}; border-radius: 16px; }}")
             self.upcoming_title.setStyleSheet(f"color: {COLORS['text_primary']}; background: transparent;")
 
         if hasattr(self, "date_card"):
@@ -696,7 +698,7 @@ class DashboardView(QWidget):
                 QFrame#date_card {{
                     background-color: {COLORS['bg_card']};
                     border: 1px solid {COLORS['border_subtle']};
-                    border-radius: 12px;
+                    border-radius: 16px;
                     padding: 12px;
                 }}
             """)
@@ -719,7 +721,7 @@ class DashboardView(QWidget):
                     QFrame#{box.objectName()} {{
                         background-color: {COLORS['bg_card']};
                         border: 1px solid {COLORS['border_subtle']};
-                        border-radius: 12px;
+                        border-radius: 16px;
                     }}
                 """)
 
