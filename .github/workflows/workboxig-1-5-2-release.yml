@@ -1,6 +1,6 @@
 name: Publish WorkBOXig 1.5.2
 
-# One-shot prerelease publishing: triggers only when this workflow is added
+# One-shot stable publishing: triggers only when this workflow is added
 # or manually dispatched. Changing application files alone cannot republish.
 on:
   push:
