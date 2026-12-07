@@ -7,7 +7,7 @@ on:
     branches:
       - studio-redesign
     paths:
-      - .github/workflows/workboxig-1.5.4-release.yml
+      - .github/workflows/workboxig-1-5-4-release.yml
   workflow_dispatch:
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
           }
           Set-Content -Path 'SHA256SUMS.txt' -Value $hashes -Encoding utf8
           # Create a draft first so the files are complete before appearing publicly.
-          gh release create $tag 'dist/WorkBOXig.exe' 'dist/WorkBOXig_Setup.exe' 'SHA256SUMS.txt' --target $env:GITHUB_SHA --title 'WorkBOXig 1.5.4 — Layout & shortcut fix' --notes-file 'docs/RELEASE_1.5.4.md' --latest --draft
+          gh release create $tag 'dist/WorkBOXig.exe' 'dist/WorkBOXig_Setup.exe' 'SHA256SUMS.txt' --target $env:GITHUB_SHA --title 'WorkBOXig 1.5.4 — Layout & shortcut fix' --notes-file 'docs/RELEASE_1_5_4.md' --latest --draft
           if ($LASTEXITCODE -ne 0) { throw 'Failed to create draft release' }
           gh release edit $tag --draft=false --latest
           if ($LASTEXITCODE -ne 0) { throw 'Failed to publish release' }
