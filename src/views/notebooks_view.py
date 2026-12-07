@@ -6,7 +6,7 @@ Multi-subject notebook organization system with comfortable, spacious rich-text 
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QListWidget, QListWidgetItem, QLineEdit, QFrame, QSplitter,
-    QInputDialog, QMessageBox, QMenu
+    QInputDialog, QMessageBox, QMenu, QSizePolicy
 )
 from PyQt6.QtCore import Qt, pyqtSignal, QSize
 from PyQt6.QtGui import QFont, QIcon, QColor, QCursor
@@ -35,6 +35,8 @@ class NotebookItemWidget(QWidget):
         title_lbl = QLabel(title)
         title_lbl.setFont(QFont("Segoe UI", 10, QFont.Weight.Medium))
         title_lbl.setObjectName("notebook_item_title")
+        title_lbl.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        title_lbl.setWordWrap(True)
         title_lbl.setStyleSheet(f"color: {COLORS['text_primary']}; background: transparent;")
         layout.addWidget(title_lbl, stretch=1)
 
@@ -62,6 +64,8 @@ class PageItemWidget(QWidget):
         title_lbl = QLabel(title or t("untitled_page"))
         title_lbl.setFont(QFont("Segoe UI", 10, QFont.Weight.DemiBold))
         title_lbl.setObjectName("notebook_item_title")
+        title_lbl.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        title_lbl.setWordWrap(True)
         title_lbl.setStyleSheet(f"color: {COLORS['text_primary']}; background: transparent;")
         layout.addWidget(title_lbl)
 
@@ -70,6 +74,7 @@ class PageItemWidget(QWidget):
             clean_snip = snippet.replace("<p>", "").replace("</p>", "").replace("<b>", "").replace("</b>", "").strip()
             clean_snip = clean_snip[:60] + ("..." if len(clean_snip) > 60 else "")
             snip_lbl = QLabel(clean_snip)
+            snip_lbl.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
             snip_lbl.setFont(QFont("Segoe UI", 8))
             snip_lbl.setStyleSheet(f"color: {COLORS['text_secondary']}; background: transparent;")
             layout.addWidget(snip_lbl)
@@ -91,15 +96,16 @@ class NotebooksView(QWidget):
         self.current_page_id = None
 
         main_layout = QHBoxLayout(self)
-        main_layout.setContentsMargins(0, 0, 0, 0)
+        main_layout.setContentsMargins(0, 8, 0, 0)
         main_layout.setSpacing(0)
 
         # Master Splitter: [Notebooks List] | [Pages List] | [Editor Canvas]
         self.splitter = QSplitter(Qt.Orientation.Horizontal)
+        self.splitter.setHandleWidth(5)
         self.splitter.setStyleSheet(f"""
             QSplitter::handle {{
                 background-color: {COLORS['border_subtle']};
-                width: 1px;
+                width: 5px;
             }}
         """)
         self.is_focus_fullscreen = False
@@ -123,12 +129,15 @@ class NotebooksView(QWidget):
         add_nb_btn.setIconSize(QSize(16, 16))
         add_nb_btn.setToolTip(t("nb_add_tooltip"))
         add_nb_btn.setObjectName("primary-btn")
-        add_nb_btn.setFixedHeight(32)
+        add_nb_btn.setFixedSize(32, 32)
+        add_nb_btn.setText("")
+        add_nb_btn.setStyleSheet("padding: 0px;")
         add_nb_btn.clicked.connect(self._create_notebook)
         nb_header.addWidget(add_nb_btn)
         nb_col_layout.addLayout(nb_header)
 
         self.nb_list_widget = QListWidget()
+        self.nb_list_widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.nb_list_widget.currentRowChanged.connect(self._on_notebook_selected)
         self.nb_list_widget.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.nb_list_widget.customContextMenuRequested.connect(self._show_nb_context_menu)
@@ -139,13 +148,15 @@ class NotebooksView(QWidget):
         # ---------------- Column 2: Pages in Notebook ----------------
         self.pages_col = QFrame()
         self.pages_col.setObjectName("pages_column")
-        self.pages_col.setStyleSheet(f"QFrame#pages_column {{ background-color: {COLORS['bg_root']}; border-right: 1px solid {COLORS['border_subtle']}; }}")
+        self.pages_col.setStyleSheet(f"QFrame#pages_column {{ background-color: {COLORS['bg_root']};  }}")
         pages_col_layout = QVBoxLayout(self.pages_col)
         pages_col_layout.setContentsMargins(14, 18, 14, 16)
         pages_col_layout.setSpacing(12)
 
         pages_header = QHBoxLayout()
         self.pages_col_title = QLabel(t("nb_pages_title"))
+        self.pages_col_title.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self.pages_col_title.setWordWrap(True)
         self.pages_col_title.setFont(QFont("Segoe UI", 12, QFont.Weight.Bold))
         pages_header.addWidget(self.pages_col_title)
         pages_header.addStretch()
@@ -154,7 +165,10 @@ class NotebooksView(QWidget):
         self.add_page_btn.setIcon(get_icon("plus", "#FFFFFF", 16))
         self.add_page_btn.setIconSize(QSize(16, 16))
         self.add_page_btn.setObjectName("primary-btn")
-        self.add_page_btn.setFixedHeight(32)
+        self.add_page_btn.setFixedSize(32, 32)
+        self.add_page_btn.setText("")
+        self.add_page_btn.setToolTip(t("nb_add_page_btn"))
+        self.add_page_btn.setStyleSheet("padding: 0px;")
         self.add_page_btn.clicked.connect(self._create_page)
         pages_header.addWidget(self.add_page_btn)
         pages_col_layout.addLayout(pages_header)
@@ -166,6 +180,7 @@ class NotebooksView(QWidget):
         pages_col_layout.addWidget(self.page_search_input)
 
         self.pages_list_widget = QListWidget()
+        self.pages_list_widget.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.pages_list_widget.currentRowChanged.connect(self._on_page_selected)
         self.pages_list_widget.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.pages_list_widget.customContextMenuRequested.connect(self._show_page_context_menu)
@@ -187,8 +202,8 @@ class NotebooksView(QWidget):
 
         self.splitter.addWidget(self.editor_container)
 
-        self.nb_col.setMinimumWidth(210)
-        self.pages_col.setMinimumWidth(240)
+        self.nb_col.setMinimumWidth(155)
+        self.pages_col.setMinimumWidth(175)
         self.splitter.setCollapsible(0, False)
         self.splitter.setCollapsible(1, False)
         self.splitter.setCollapsible(2, False)
@@ -197,7 +212,7 @@ class NotebooksView(QWidget):
         self.splitter.setStretchFactor(2, 1)
 
         main_layout.addWidget(self.splitter)
-        self.splitter.setSizes([220, 260, 560])
+        self.splitter.setSizes([180, 210, 640])
 
         # Storage signal connection
         self.storage.data_changed.connect(self._on_storage_changed)
@@ -207,7 +222,6 @@ class NotebooksView(QWidget):
 
     def showEvent(self, event):
         super().showEvent(event)
-        self.splitter.setSizes([220, 260, 560])
 
     def _refresh_notebooks_list(self):
         self.nb_list_widget.clear()
@@ -230,7 +244,7 @@ class NotebooksView(QWidget):
                 color_hex=nb.get("color", "#6366F1"),
                 page_count=len(nb.get("pages", []))
             )
-            item.setSizeHint(QSize(210, 48))
+            item.setSizeHint(QSize(0, 56))
             self.nb_list_widget.addItem(item)
             self.nb_list_widget.setItemWidget(item, widget)
 
@@ -279,7 +293,7 @@ class NotebooksView(QWidget):
             item = QListWidgetItem(self.pages_list_widget)
             item.setData(Qt.ItemDataRole.UserRole, page["id"])
             widget = PageItemWidget(title, plain, date_str)
-            item.setSizeHint(QSize(240, 72))
+            item.setSizeHint(QSize(0, 82))
             self.pages_list_widget.addItem(item)
             self.pages_list_widget.setItemWidget(item, widget)
 

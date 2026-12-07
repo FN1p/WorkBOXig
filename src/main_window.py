@@ -538,7 +538,8 @@ class MainWindow(QMainWindow):
             self.notes_view._refresh_tag_chips()
         if hasattr(self, "notebooks_view"):
             self.notebooks_view.nb_col.setStyleSheet(f"QFrame#notebooks_column {{ background-color: {COLORS['bg_sidebar']}; }}")
-            self.notebooks_view.pages_col.setStyleSheet(f"QFrame#pages_column {{ background-color: {COLORS['bg_root']}; border-right: 1px solid {COLORS['border_subtle']}; }}")
+            self.notebooks_view.pages_col.setStyleSheet(f"QFrame#pages_column {{ background-color: {COLORS['bg_root']};  }}")
+            self.notebooks_view.splitter.setStyleSheet(f"QSplitter::handle {{ background: {COLORS['border_subtle']}; }}")
             self.notebooks_view.editor_container.setStyleSheet(f"QFrame#notebook_editor_container {{ background-color: {COLORS['bg_root']}; }}")
             editor = self.notebooks_view.rich_editor
             editor.color_btn.setIcon(get_icon("palette", COLORS['text_secondary'], 18))

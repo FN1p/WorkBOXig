@@ -290,12 +290,12 @@ class InstallWorker(QThread):
             # Desktop shortcut
             if self.create_desktop:
                 desktop_lnk = os.path.join(get_desktop_dir(), "WorkBOXig.lnk")
-                create_shortcut(dest_exe, desktop_lnk, icon_path=icon_file, description=t("installer_shortcut_description"))
+                create_shortcut(dest_exe, desktop_lnk, icon_path=dest_exe, description=t("installer_shortcut_description"))
 
             # Start Menu shortcut
             if self.create_start_menu:
                 start_lnk = os.path.join(get_start_menu_dir(), "WorkBOXig.lnk")
-                create_shortcut(dest_exe, start_lnk, icon_path=icon_file, description=t("installer_shortcut_description"))
+                create_shortcut(dest_exe, start_lnk, icon_path=dest_exe, description=t("installer_shortcut_description"))
 
             self.progress_updated.emit(88, t("installer_step_windows"))
             # Autostart

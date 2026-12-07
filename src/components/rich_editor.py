@@ -147,7 +147,7 @@ class RichEditor(QWidget):
         # ---------------- Page 0: Active Editor Widget ----------------
         self.editor_page = QWidget()
         layout = QVBoxLayout(self.editor_page)
-        layout.setContentsMargins(36, 26, 36, 20)
+        layout.setContentsMargins(16, 18, 16, 16)
         layout.setSpacing(14)
 
         # 1. Header: Page Title Input (Large, modern typography)
@@ -171,17 +171,22 @@ class RichEditor(QWidget):
 
         # 2. Modern Floating Formatting Toolbar (Linear / Notion style)
         self.toolbar_frame = QFrame()
+        self.toolbar_frame.setObjectName("editor_toolbar")
         self.toolbar_frame.setStyleSheet(f"""
-            QFrame {{
+            QFrame#editor_toolbar {{
                 background-color: {COLORS['bg_card']};
                 border: 1px solid {COLORS['border_light']};
                 border-radius: 10px;
                 padding: 3px;
             }}
         """)
-        tb_layout = QHBoxLayout(self.toolbar_frame)
-        tb_layout.setContentsMargins(8, 4, 8, 4)
-        tb_layout.setSpacing(5)
+        toolbar_rows = QVBoxLayout(self.toolbar_frame)
+        toolbar_rows.setContentsMargins(6, 5, 6, 5)
+        toolbar_rows.setSpacing(3)
+        tb_layout = QHBoxLayout()
+        toolbar_rows.addLayout(tb_layout)
+        tb_layout.setContentsMargins(0, 0, 0, 0)
+        tb_layout.setSpacing(3)
 
         # Text Formatting: B, I, U, S with real QFont properties
         self.btn_bold = self._create_tool_btn("B", t("editor_bold"), self._toggle_bold, bold=True)
@@ -208,7 +213,10 @@ class RichEditor(QWidget):
         btn_p = self._create_tool_btn("P", t("editor_p"), self._apply_normal_text)
         tb_layout.addWidget(btn_p)
 
-        self._add_separator(tb_layout)
+        tb_layout.addStretch()
+        tb_layout = QHBoxLayout()
+        tb_layout.setSpacing(3)
+        toolbar_rows.addLayout(tb_layout)
 
         # Lists & Blocks
         btn_bullet = self._create_tool_btn("•", t("editor_bullet"), self._toggle_bullet_list, bold=True)
@@ -225,11 +233,11 @@ class RichEditor(QWidget):
         btn_quote.setIconSize(QSize(18, 18))
         btn_quote.setToolTip(t("editor_quote"))
         btn_quote.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
-        btn_quote.setFixedSize(34, 32)
+        btn_quote.setFixedSize(28, 30)
         btn_quote.setStyleSheet(f"""
             QPushButton {{
-                background-color: {COLORS['bg_input']};
-                border: 1px solid {COLORS['border_subtle']};
+                background-color: transparent;
+                border: 1px solid transparent;
                 border-radius: 6px;
                 padding: 0px;
                 margin: 0px;
@@ -249,13 +257,13 @@ class RichEditor(QWidget):
         self.color_btn = color_btn
         color_btn.setIcon(get_icon("palette", COLORS['text_secondary'], 18))
         color_btn.setIconSize(QSize(18, 18))
-        color_btn.setFixedSize(36, 32)
+        color_btn.setFixedSize(28, 30)
         color_btn.setToolTip(t("editor_text_color"))
         color_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         color_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {COLORS['bg_input']};
-                border: 1px solid {COLORS['border_subtle']};
+                background-color: transparent;
+                border: 1px solid transparent;
                 border-radius: 6px;
                 padding: 0px;
                 margin: 0px;
@@ -302,7 +310,7 @@ class RichEditor(QWidget):
         self.highlight_btn = hl_btn
         hl_btn.setIcon(get_icon("highlighter", COLORS['text_secondary'], 18))
         hl_btn.setIconSize(QSize(18, 18))
-        hl_btn.setFixedSize(36, 32)
+        hl_btn.setFixedSize(28, 30)
         hl_btn.setToolTip(t("editor_highlight"))
         hl_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         hl_btn.setStyleSheet(color_btn.styleSheet())
@@ -324,13 +332,13 @@ class RichEditor(QWidget):
         clear_btn = QPushButton()
         clear_btn.setIcon(get_icon("close", COLORS['text_muted'], 16))
         clear_btn.setIconSize(QSize(16, 16))
-        clear_btn.setFixedSize(34, 32)
+        clear_btn.setFixedSize(28, 30)
         clear_btn.setToolTip(t("editor_clear"))
         clear_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         clear_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {COLORS['bg_input']};
-                border: 1px solid {COLORS['border_subtle']};
+                background-color: transparent;
+                border: 1px solid transparent;
                 border-radius: 6px;
                 padding: 0px;
                 margin: 0px;
@@ -349,13 +357,13 @@ class RichEditor(QWidget):
         img_btn = QPushButton()
         img_btn.setIcon(get_icon("image", COLORS['sky'], 18))
         img_btn.setIconSize(QSize(18, 18))
-        img_btn.setFixedSize(36, 32)
+        img_btn.setFixedSize(28, 30)
         img_btn.setToolTip(t("editor_insert_img"))
         img_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         img_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {COLORS['bg_input']};
-                border: 1px solid {COLORS['border_subtle']};
+                background-color: transparent;
+                border: 1px solid transparent;
                 border-radius: 6px;
                 padding: 0px;
                 margin: 0px;
@@ -376,13 +384,13 @@ class RichEditor(QWidget):
         export_btn = QPushButton()
         export_btn.setIcon(get_icon("export", COLORS['sky'], 18))
         export_btn.setIconSize(QSize(18, 18))
-        export_btn.setFixedSize(36, 32)
+        export_btn.setFixedSize(28, 30)
         export_btn.setToolTip(t("editor_export_tt"))
         export_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         export_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {COLORS['bg_input']};
-                border: 1px solid {COLORS['border_subtle']};
+                background-color: transparent;
+                border: 1px solid transparent;
                 border-radius: 6px;
                 padding: 0px;
                 margin: 0px;
@@ -406,13 +414,13 @@ class RichEditor(QWidget):
         focus_btn = QPushButton()
         focus_btn.setIcon(get_icon("focus", COLORS['emerald'], 18))
         focus_btn.setIconSize(QSize(18, 18))
-        focus_btn.setFixedSize(36, 32)
+        focus_btn.setFixedSize(28, 30)
         focus_btn.setToolTip(t("editor_zen"))
         focus_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         focus_btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {COLORS['bg_input']};
-                border: 1px solid {COLORS['border_subtle']};
+                background-color: transparent;
+                border: 1px solid transparent;
                 border-radius: 6px;
                 padding: 0px;
                 margin: 0px;
@@ -436,7 +444,7 @@ class RichEditor(QWidget):
                 color: {COLORS['text_primary']};
                 border: 1px solid {COLORS['border_subtle']};
                 border-radius: 14px;
-                padding: 28px;
+                padding: 18px;
                 line-height: 1.6;
                 selection-background-color: {COLORS['primary']};
             }}
@@ -499,7 +507,7 @@ class RichEditor(QWidget):
     def _create_tool_btn(self, text: str, tooltip: str, callback, bold=False, italic=False, underline=False, strike=False) -> QPushButton:
         btn = QPushButton(text)
         btn.setToolTip(tooltip)
-        btn.setFixedSize(34, 32)
+        btn.setFixedSize(28, 30)
         btn.setCheckable(True)
         btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         
@@ -516,8 +524,8 @@ class RichEditor(QWidget):
 
         btn.setStyleSheet(f"""
             QPushButton {{
-                background-color: {COLORS['bg_input']};
-                border: 1px solid {COLORS['border_subtle']};
+                background-color: transparent;
+                border: 1px solid transparent;
                 border-radius: 6px;
                 color: {COLORS['text_primary']};
                 padding: 0px;

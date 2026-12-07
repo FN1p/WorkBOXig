@@ -1095,7 +1095,9 @@ class CalendarView(QWidget):
 
         # 1. Top Controls Bar
         ctrl_bar = QHBoxLayout()
-        ctrl_bar.setSpacing(10)
+        ctrl_bar.setSpacing(8)
+        filter_bar = QHBoxLayout()
+        filter_bar.setSpacing(8)
 
         # View Mode Switcher: "Неделя" / "Месяц"
         self.mode_week_btn = QPushButton(t("view_week"))
@@ -1147,7 +1149,9 @@ class CalendarView(QWidget):
         nav_box.setSpacing(4)
 
         self.prev_btn = QPushButton("←")
-        self.prev_btn.setFixedSize(32, 32)
+        self.prev_btn.setFixedSize(34, 32)
+        self.prev_btn.setStyleSheet("padding: 0px;")
+        self.prev_btn.setText("‹")
         self.prev_btn.setFont(QFont("Segoe UI", 11, QFont.Weight.Bold))
         self.prev_btn.setToolTip(t("cal_prev_week"))
         self.prev_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
@@ -1161,7 +1165,9 @@ class CalendarView(QWidget):
         nav_box.addWidget(self.today_btn)
 
         self.next_btn = QPushButton("→")
-        self.next_btn.setFixedSize(32, 32)
+        self.next_btn.setFixedSize(34, 32)
+        self.next_btn.setStyleSheet("padding: 0px;")
+        self.next_btn.setText("›")
         self.next_btn.setFont(QFont("Segoe UI", 11, QFont.Weight.Bold))
         self.next_btn.setToolTip(t("cal_next_week"))
         self.next_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
@@ -1240,20 +1246,22 @@ class CalendarView(QWidget):
         p_layout.addWidget(self.parity_all_btn)
         p_layout.addWidget(self.parity_odd_btn)
         p_layout.addWidget(self.parity_even_btn)
-        ctrl_bar.addWidget(self.parity_container)
+        filter_bar.addWidget(self.parity_container)
 
         ctrl_bar.addStretch()
+        filter_bar.addStretch()
 
         # Action Buttons (+ Урок, + Задача)
         is_cyber = (COLORS.get('primary') == '#FCEE0A')
         btn_fg = '#000000' if is_cyber else '#FFFFFF'
         self.add_lesson_btn = QPushButton(t("btn_add_event"))
         self.add_lesson_btn.setIcon(get_icon("plus", btn_fg, 16))
+        self.add_lesson_btn.setText(self.add_lesson_btn.text().lstrip("+ "))
         self.add_lesson_btn.setIconSize(QSize(16, 16))
         self.add_lesson_btn.setObjectName("primary-btn")
         self.add_lesson_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.add_lesson_btn.clicked.connect(self._open_add_lesson_dialog)
-        ctrl_bar.addWidget(self.add_lesson_btn)
+        filter_bar.addWidget(self.add_lesson_btn)
 
         self.more_btn = QPushButton(t("more_actions"))
         self.more_btn.setObjectName("ghost-btn")
@@ -1264,9 +1272,10 @@ class CalendarView(QWidget):
         actions_menu.addAction(get_icon("sync", "#4285F4", 14), t("btn_google_sync"), self._open_google_sync)
         actions_menu.addAction(get_icon("calendar", COLORS['text_secondary'], 14), t("export_ics"), self.export_to_ics)
         self.more_btn.setMenu(actions_menu)
-        ctrl_bar.addWidget(self.more_btn)
+        filter_bar.addWidget(self.more_btn)
 
         layout.addLayout(ctrl_bar)
+        layout.addLayout(filter_bar)
 
         # 2. View Mode Stack (Page 0: Timetable, Page 1: Month Grid)
         self.view_stack = QStackedWidget(self)
@@ -1415,6 +1424,7 @@ class CalendarView(QWidget):
         btn_fg = '#000000' if is_cyber else '#FFFFFF'
         if hasattr(self, "add_lesson_btn"):
             self.add_lesson_btn.setIcon(get_icon("plus", btn_fg, 16))
+        self.add_lesson_btn.setText(self.add_lesson_btn.text().lstrip("+ "))
         if hasattr(self, "timetable"):
             self.timetable.header_frame.setStyleSheet(f"""
                 QFrame#timetable_header {{

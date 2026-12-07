@@ -56,39 +56,46 @@ def create_shortcut(
     working_dir: Optional[str] = None
 ) -> bool:
     """Create a Windows .lnk shortcut with icon and description."""
-    os.makedirs(os.path.dirname(shortcut_path), exist_ok=True)
     target_path = os.path.abspath(target_path)
     if working_dir is None:
         working_dir = os.path.dirname(target_path)
     if icon_path is None:
         icon_path = target_path
 
-    # Method 1: win32com
+    # Method 1: win32com (installer runs in a worker thread).
     try:
+        os.makedirs(os.path.dirname(shortcut_path), exist_ok=True)
+        import pythoncom
         import win32com.client
-        shell = win32com.client.Dispatch("WScript.Shell")
-        shortcut = shell.CreateShortCut(shortcut_path)
-        shortcut.TargetPath = target_path
-        shortcut.WorkingDirectory = working_dir
-        shortcut.Description = description
-        if icon_path and os.path.exists(icon_path):
-            shortcut.IconLocation = f"{icon_path},0"
-        shortcut.Save()
-        return True
+        pythoncom.CoInitialize()
+        try:
+            shell = win32com.client.Dispatch("WScript.Shell")
+            shortcut = shell.CreateShortCut(shortcut_path)
+            shortcut.TargetPath = target_path
+            shortcut.WorkingDirectory = working_dir
+            shortcut.Description = description
+            if icon_path and os.path.exists(icon_path):
+                shortcut.IconLocation = f"{icon_path},0"
+            shortcut.Save()
+            return os.path.isfile(shortcut_path)
+        finally:
+            pythoncom.CoUninitialize()
     except Exception:
         pass
 
     # Method 2: PowerShell fallback
     try:
+        os.makedirs(os.path.dirname(shortcut_path), exist_ok=True)
+        shortcut_path_ps, target_path_ps, working_dir_ps, description_ps, icon_path_ps = (v.replace("'", "''") for v in (shortcut_path, target_path, working_dir, description, icon_path))
         ps_script = f"""
 $ws = New-Object -ComObject WScript.Shell
-$s = $ws.CreateShortcut('{shortcut_path}')
-$s.TargetPath = '{target_path}'
-$s.WorkingDirectory = '{working_dir}'
-$s.Description = '{description}'
+$s = $ws.CreateShortcut('{shortcut_path_ps}')
+$s.TargetPath = '{target_path_ps}'
+$s.WorkingDirectory = '{working_dir_ps}'
+$s.Description = '{description_ps}'
 """
         if icon_path and os.path.exists(icon_path):
-            ps_script += f"\n$s.IconLocation = '{icon_path},0'"
+            ps_script += f"\n$s.IconLocation = '{icon_path_ps},0'"
         ps_script += "\n$s.Save()"
 
         res = subprocess.run(
