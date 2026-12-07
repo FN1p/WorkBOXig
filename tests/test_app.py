@@ -429,15 +429,15 @@ class TestUIWidgets(unittest.TestCase):
         self.assertIn("#0F172A", notes.title_input.styleSheet())
         self.assertIn("#0F172A", notebooks.rich_editor.editor.styleSheet())
         self.assertIn("background-color: #FFFFFF", notebooks.rich_editor.editor.styleSheet())
-        self.assertIn("#F1F5F9", notes.left_panel.styleSheet())
+        self.assertIn("#E8EBF0", notes.left_panel.styleSheet())
         titles = notebooks.findChildren(QLabel, "notebook_item_title")
         self.assertTrue(titles)
         self.assertTrue(all("#0F172A" in label.styleSheet() for label in titles))
         self.window._apply_theme("dark")
         self.assertEqual(notes.body_edit.toPlainText(), "Keep this note")
-        self.assertIn("#0E1017", notes.left_panel.styleSheet())
+        self.assertIn("#191C22", notes.left_panel.styleSheet())
         self.assertIn("#FFFFFF", notebooks.rich_editor.editor.styleSheet())
-        self.assertIn("background-color: #131622", notebooks.rich_editor.editor.styleSheet())
+        self.assertIn("background-color: #20242C", notebooks.rich_editor.editor.styleSheet())
 
     def test_notes_empty_search_can_be_cleared(self):
         self.mock_storage.add_note(title="Find me", content="content")
