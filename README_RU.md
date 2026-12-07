@@ -1,28 +1,12 @@
-<div align="center">
+# WorkBOXig
 
-# 📦 WorkBOXig
+Расписание, задачи, конспекты и таймер фокуса в одном приложении для Windows.
 
-### *Executive Work & Study OS for Windows*
+[**Скачать для Windows**](https://github.com/FN1p/WorkBOXig/releases/latest) · [English](README.md)
 
-<p>
-  <a href="README.md">🇬🇧 <b>English</b></a> • 🇷🇺 <b>Русский</b>
-</p>
+`WorkBOXig_Setup.exe` — установщик, `WorkBOXig.exe` — версия без установки. Нужна Windows 10/11 (64-разрядная). Python нужен только для запуска из исходников.
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?logo=python&logoColor=white)](https://python.org)
-[![PyQt6](https://img.shields.io/badge/GUI-PyQt6-green.svg?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6.svg?logo=windows&logoColor=white)](https://microsoft.com)
-[![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
-[![Windows checks](https://github.com/FN1p/WorkBOXig/actions/workflows/windows.yml/badge.svg)](https://github.com/FN1p/WorkBOXig/actions/workflows/windows.yml)
-
-**WorkBOXig** — это современная, быстрая и эстетичная рабочая среда для учёбы, проектов и повседневной продуктивности. Программа объединяет недельное расписание, тетради с конспектами, трекер задач, таймер Pomodoro, нативные уведомления Windows, двуязычный интерфейс (RU / EN) и Spotlight Command Palette (`Ctrl+K`).
-
----
-
-![WorkBOXig Cyberpunk Theme](assets/cyberpunk_dashboard_preview.png)
-
-</div>
-
----
+![Главный экран WorkBOXig в теме Cyberpunk](assets/cyberpunk_dashboard_preview.png)
 
 ## ✨ Основные возможности
 
