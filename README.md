@@ -1,28 +1,12 @@
-<div align="center">
+# WorkBOXig
 
-# 📦 WorkBOXig
+Schedules, tasks, notes, and focus timers in one Windows app.
 
-### *Executive Work & Study OS for Windows*
+[**Download for Windows**](https://github.com/FN1p/WorkBOXig/releases/latest) · [Русский](README_RU.md) · [Run from source](#2-run-from-source-code)
 
-<p>
-  🇬🇧 <b>English</b> • <a href="README_RU.md">🇷🇺 <b>Русский</b></a>
-</p>
+Choose `WorkBOXig_Setup.exe` for the installer or `WorkBOXig.exe` for the portable version. Windows 10/11, 64-bit. Python is only needed to run from source.
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?logo=python&logoColor=white)](https://python.org)
-[![PyQt6](https://img.shields.io/badge/GUI-PyQt6-green.svg?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6.svg?logo=windows&logoColor=white)](https://microsoft.com)
-[![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
-[![Windows checks](https://github.com/FN1p/WorkBOXig/actions/workflows/windows.yml/badge.svg)](https://github.com/FN1p/WorkBOXig/actions/workflows/windows.yml)
-
-**WorkBOXig** is a modern, high-performance, and aesthetically crafted desktop workspace engineered for academics, projects, and personal productivity. Built with PyQt6, it unifies an interactive timetable with real-time tracking, hierarchical notebooks, an assignment and task manager, a Pomodoro focus suite with Zen mode, native Windows desktop alerts, bilingual localization (EN / RU), and a Raycast-style Spotlight Command Palette (`Ctrl+K`).
-
----
-
-![WorkBOXig Cyberpunk Theme](assets/cyberpunk_dashboard_preview.png)
-
-</div>
-
----
+![WorkBOXig dashboard in the Cyberpunk theme](assets/cyberpunk_dashboard_preview.png)
 
 ## ✨ Key Features
 
